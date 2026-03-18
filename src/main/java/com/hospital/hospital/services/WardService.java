@@ -1,0 +1,69 @@
+package com.hospital.hospital.services;
+
+import com.hospital.hospital.dto.room.RoomByIdDTO;
+import com.hospital.hospital.dto.room.RoomDTO;
+import com.hospital.hospital.dto.room.RoomRequestDTO;
+import com.hospital.hospital.dto.room.RoomResponseDTO;
+import com.hospital.hospital.dto.ward.WardByIdDTO;
+import com.hospital.hospital.dto.ward.WardDTO;
+import com.hospital.hospital.dto.ward.WardRequestDTO;
+import com.hospital.hospital.dto.ward.WardResponseDTO;
+import com.hospital.hospital.entities.Room;
+import com.hospital.hospital.entities.Ward;
+import com.hospital.hospital.repositories.RoomRepository;
+import com.hospital.hospital.repositories.WardRepository;
+import com.hospital.hospital.services.exceptions.ResourceNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+@Service
+public class WardService {
+
+    private WardRepository wardRepository;
+
+    @Transactional(readOnly = true)
+    public Page<WardDTO> findAll(Pageable pageable) {
+        Page<Ward> result = wardRepository.findAll(pageable);
+        return result.map(x -> new WardDTO(x));
+    }
+
+    @Transactional(readOnly = true)
+    public WardByIdDTO findById(Long id) {
+        Ward entity = wardRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Ala não encontrada"));
+
+        return new WardByIdDTO(entity);
+    }
+
+    @Transactional
+    public WardResponseDTO insert(WardRequestDTO dto) {
+        Ward entity = new Ward();
+        copyDtoToEntity(dto, entity);
+        entity = wardRepository.save(entity);
+        return new WardResponseDTO(entity);
+    }
+
+    @Transactional
+    public WardResponseDTO update(Long id, WardRequestDTO dto) {
+        try {
+            Ward entity = wardRepository.getReferenceById(id);
+            copyDtoToEntity(dto, entity);
+            entity = wardRepository.save(entity);
+            return new WardResponseDTO(entity);
+        }
+        catch (EntityNotFoundException e) {
+            throw new ResourceNotFoundException("Ala não encontrada");
+        }
+    }
+
+    private void copyDtoToEntity(WardRequestDTO dto, Ward entity) {
+        entity.setSpecialty(dto.getSpecialty());
+        entity.setRoom_quantity(dto.getRoom_quantity());
+        entity.setHospital(dto.getHospital());
+
+    }
+
+}

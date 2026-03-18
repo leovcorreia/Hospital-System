@@ -1,0 +1,34 @@
+package com.hospital.hospital.entities;
+
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.util.HashSet;
+import java.util.Set;
+
+@Entity
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class Hospital {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+    private String phone;
+    private String cnpj;
+
+    private Integer ward_quantity;
+
+    // alas
+    @OneToMany(mappedBy = "hospital")
+    private Set<Ward> wards = new HashSet<>();
+
+}
