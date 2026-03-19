@@ -20,6 +20,8 @@ public class WardByIdDTO {
     public WardByIdDTO(Ward entity) {
         this.specialty = entity.getSpecialty();
         this.room_quantity = entity.getRoom_quantity();
-        this.hospital = entity.getHospital();
+
+        HospitalDTO hospitalDTO = new HospitalDTO(entity.getHospital());
+        this.hospital = hospitalDTO;
     }
 }

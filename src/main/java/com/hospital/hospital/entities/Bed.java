@@ -21,7 +21,8 @@ public class Bed {
     private Long id;
 
     private Integer bed_number;
-    
+
+    @Enumerated(EnumType.STRING)
     private BedStatus status;
 
     @ManyToOne

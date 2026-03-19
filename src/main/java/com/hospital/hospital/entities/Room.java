@@ -21,8 +21,7 @@ public class Room {
     private Long id;
 
     private String room_code;
-    
-    private String status;
+    private String status; // check after the values
 
     private Integer bed_quantity;
 

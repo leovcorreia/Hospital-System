@@ -1,5 +1,7 @@
 package com.hospital.hospital.dto.room;
 
+import com.hospital.hospital.entities.Ward;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,8 +19,11 @@ public class RoomRequestDTO {
 
     private String status;
 
+    private Ward ward;
+
+    @PositiveOrZero(message = "Bed quantity must be positive or zero")
     private Integer bed_quantity;
 
-    // FAZER MÉTHOD DA LISTA DOS LEITOS
+    // FAZER MÉTHOD DA LISTA DOS LEITOS?
 
 }

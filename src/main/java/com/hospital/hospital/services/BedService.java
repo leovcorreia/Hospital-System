@@ -4,20 +4,25 @@ import com.hospital.hospital.dto.bed.BedByIdDTO;
 import com.hospital.hospital.dto.bed.BedDTO;
 import com.hospital.hospital.dto.bed.BedRequestDTO;
 import com.hospital.hospital.dto.bed.BedResponseDTO;
-import com.hospital.hospital.dto.room.RoomDTO;
 import com.hospital.hospital.entities.Bed;
 import com.hospital.hospital.entities.Room;
+import com.hospital.hospital.repositories.RoomRepository;
 import com.hospital.hospital.services.exceptions.ResourceNotFoundException;
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class BedService {
 
+    @Autowired
     private BedRepository bedRepository;
+
+    @Autowired
+    private RoomRepository roomRepository;
 
     @Transactional(readOnly = true)
     public Page<BedDTO> findAll(Pageable pageable) {
@@ -57,7 +62,11 @@ public class BedService {
     private void copyDtoToEntity(BedRequestDTO dto, Bed entity) {
         entity.setBed_number(dto.getBed_number());
         entity.setStatus(dto.getStatus());
-        entity.setRoom(dto.getRoom());
+
+        Room room = roomRepository.findById(dto.getRoom().getId())
+                        .orElseThrow(() -> new ResourceNotFoundException("Room not found (ID: " + dto.getRoom().getId()+ ")"));
+
+        entity.setRoom(room);
     }
 
 }

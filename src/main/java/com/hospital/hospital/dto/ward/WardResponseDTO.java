@@ -23,6 +23,8 @@ public class WardResponseDTO {
         this.id = entity.getId();
         this.specialty = entity.getSpecialty();
         this.room_quantity = entity.getRoom_quantity();
-        this.hospital = entity.getHospital();
+
+        HospitalDTO hospitalDTO = new HospitalDTO(entity.getHospital());
+        this.hospital = hospitalDTO;
     }
 }

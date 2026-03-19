@@ -4,24 +4,20 @@ import com.hospital.hospital.dto.hospital.HospitalByIdDTO;
 import com.hospital.hospital.dto.hospital.HospitalDTO;
 import com.hospital.hospital.dto.hospital.HospitalRequestDTO;
 import com.hospital.hospital.dto.hospital.HospitalResponseDTO;
-import com.hospital.hospital.dto.ward.WardByIdDTO;
-import com.hospital.hospital.dto.ward.WardDTO;
-import com.hospital.hospital.dto.ward.WardRequestDTO;
-import com.hospital.hospital.dto.ward.WardResponseDTO;
 import com.hospital.hospital.entities.Hospital;
-import com.hospital.hospital.entities.Ward;
 import com.hospital.hospital.repositories.HospitalRepository;
-import com.hospital.hospital.repositories.WardRepository;
 import com.hospital.hospital.services.exceptions.ResourceNotFoundException;
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class HospitalService {
 
+    @Autowired
     private HospitalRepository hospitalRepository;
 
     @Transactional(readOnly = true)
@@ -33,7 +29,7 @@ public class HospitalService {
     @Transactional(readOnly = true)
     public HospitalByIdDTO findById(Long id) {
         Hospital entity = hospitalRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Hospital não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Hospital not found"));
 
         return new HospitalByIdDTO(entity);
     }
@@ -55,7 +51,7 @@ public class HospitalService {
             return new HospitalResponseDTO(entity);
         }
         catch (EntityNotFoundException e) {
-            throw new ResourceNotFoundException("Hospital não encontrado");
+            throw new ResourceNotFoundException("Hospital not found");
         }
     }
 

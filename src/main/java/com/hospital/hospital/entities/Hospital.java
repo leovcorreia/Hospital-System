@@ -1,6 +1,7 @@
 package com.hospital.hospital.entities;
 
 
+import com.hospital.hospital.dto.hospital.HospitalDTO;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

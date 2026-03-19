@@ -29,6 +29,7 @@ public class AdmissionLog {
 
     private LocalDateTime admission_date;
 
+    @Enumerated(EnumType.STRING)
     private AdmissionStatus admission_status;
 
 }

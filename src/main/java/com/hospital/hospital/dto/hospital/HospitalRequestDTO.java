@@ -1,6 +1,7 @@
 package com.hospital.hospital.dto.hospital;
 
 import com.hospital.hospital.entities.Hospital;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,7 +17,10 @@ public class HospitalRequestDTO {
 
     private String name;
     private String phone;
+
+    @Size(min = 13, max = 15, message = "CNPJ must have 14 digits")
     private String cnpj;
+
     private Integer ward_quantity;
 
     public HospitalRequestDTO(Hospital entity) {

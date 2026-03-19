@@ -23,6 +23,9 @@ public class BedByIdDTO {
         this.id = entity.getId();
         this.bed_number = entity.getBed_number();
         this.status = entity.getStatus();
-        this.room = entity.getRoom();
+
+        RoomDTO roomDTO = new RoomDTO(entity.getRoom());
+        this.room = roomDTO;
+
     }
 }

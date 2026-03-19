@@ -1,26 +1,23 @@
 package com.hospital.hospital.services;
 
-import com.hospital.hospital.dto.bed.BedByIdDTO;
-import com.hospital.hospital.dto.bed.BedDTO;
-import com.hospital.hospital.dto.bed.BedRequestDTO;
-import com.hospital.hospital.dto.bed.BedResponseDTO;
 import com.hospital.hospital.dto.room.RoomByIdDTO;
 import com.hospital.hospital.dto.room.RoomDTO;
 import com.hospital.hospital.dto.room.RoomRequestDTO;
 import com.hospital.hospital.dto.room.RoomResponseDTO;
-import com.hospital.hospital.entities.Bed;
 import com.hospital.hospital.entities.Room;
 import com.hospital.hospital.repositories.RoomRepository;
 import com.hospital.hospital.services.exceptions.ResourceNotFoundException;
 import jakarta.persistence.EntityNotFoundException;
-import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class RoomService {
 
+    @Autowired
     private RoomRepository roomRepository;
 
     @Transactional(readOnly = true)
@@ -32,7 +29,7 @@ public class RoomService {
     @Transactional(readOnly = true)
     public RoomByIdDTO findById(Long id) {
         Room entity = roomRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Quarto não encontrado"));
+                .orElseThrow(() -> new ResourceNotFoundException("Room not found"));
 
         return new RoomByIdDTO(entity);
     }
@@ -54,7 +51,7 @@ public class RoomService {
             return new RoomResponseDTO(entity);
         }
         catch (EntityNotFoundException e) {
-            throw new ResourceNotFoundException("Quarto não encontrado");
+            throw new ResourceNotFoundException("Room not found");
         }
     }
 
