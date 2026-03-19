@@ -6,6 +6,7 @@ import com.hospital.hospital.dto.bed.BedRequestDTO;
 import com.hospital.hospital.dto.bed.BedResponseDTO;
 import com.hospital.hospital.entities.Bed;
 import com.hospital.hospital.entities.Room;
+import com.hospital.hospital.repositories.BedRepository;
 import com.hospital.hospital.repositories.RoomRepository;
 import com.hospital.hospital.services.exceptions.ResourceNotFoundException;
 import jakarta.persistence.EntityNotFoundException;
