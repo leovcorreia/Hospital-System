@@ -18,6 +18,7 @@ public class WardResponseDTO {
     private Integer room_quantity;
     private HospitalDTO hospital;
 
+
     public WardResponseDTO(Ward entity) {
         this.id = entity.getId();
         this.specialty = entity.getSpecialty();
