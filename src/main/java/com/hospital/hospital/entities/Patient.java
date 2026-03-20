@@ -23,6 +23,8 @@ public class Patient {
 
     private String name;
     private String phone;
+
+    @Column(unique = true)
     private String cpf;
 
     // entradas

@@ -9,9 +9,7 @@ import com.hospital.hospital.dto.ward.WardDTO;
 import com.hospital.hospital.dto.ward.WardRequestDTO;
 import com.hospital.hospital.dto.ward.WardResponseDTO;
 import com.hospital.hospital.entities.*;
-import com.hospital.hospital.repositories.AdmissionLogRepository;
-import com.hospital.hospital.repositories.HospitalRepository;
-import com.hospital.hospital.repositories.WardRepository;
+import com.hospital.hospital.repositories.*;
 import com.hospital.hospital.services.exceptions.ResourceNotFoundException;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +25,12 @@ public class AdmissionLogService {
 
     @Autowired
     private AdmissionLogRepository admissionLogRepository;
+
+    @Autowired
+    private PatientRepository patientRepository;
+
+    @Autowired
+    private BedRepository bedRepository;
 
     @Transactional(readOnly = true)
     public Page<AdmissionDTO> findAll(Pageable pageable) {
@@ -77,31 +81,35 @@ public class AdmissionLogService {
 
     private void copyDtoToEntity(AdmissionRequestDTO dto, AdmissionLog entity, Integer code) {
 
-        Bed bed = dto.getBed();
+        Bed bed = bedRepository.findById(dto.getBedId())
+                .orElseThrow(() -> new ResourceNotFoundException("Bed not found (ID: " + dto.getBedId()+ ")"));
 
-        if (code == 2) {
-            bed.setStatus(BedStatus.IN_PREPARATION);
-        }
+        Patient patient = patientRepository.findById(dto.getPatientId())
+                .orElseThrow(() -> new ResourceNotFoundException("Patient not found (ID: " + dto.getPatientId()+ ")"));
 
-        if ((bed != null) && (bed.getStatus() == BedStatus.OCCUPIED)) {
-            throw new IllegalArgumentException("This bed is already occupied.");
-        } else if ((bed != null) && (bed.getStatus() == BedStatus.UNOCCUPIED)) {
-
-            entity.setBed(dto.getBed());
-
-            bed.setStatus(BedStatus.OCCUPIED);
-
-        }
-
-        entity.setPatient(dto.getPatient());
-
-        // get the current system time
+        entity.setBed(bed);
+        entity.setPatient(patient);
         entity.setAdmission_date(LocalDateTime.now());
 
-        assert bed != null;
-        if (bed.getStatus() == BedStatus.OCCUPIED) {
+        // ADMISSION
+        if (code == 1) {
+
+            if (bed.getStatus() != BedStatus.UNOCCUPIED) {
+                throw new IllegalArgumentException("Bed is not available for admission");
+            }
+
+            bed.setStatus(BedStatus.OCCUPIED);
             entity.setAdmission_status(AdmissionStatus.ADMISSION);
-        } else if (bed.getStatus() == BedStatus.IN_PREPARATION) {
+        }
+
+        // DISCHARGE (after it would be better search for the last active admission in the bed, and not trust the patientId for discharges)
+        else if (code == 2) {
+
+            if (bed.getStatus() != BedStatus.OCCUPIED) {
+                throw new IllegalArgumentException("Cannot discharge: bed is not occupied");
+            }
+
+            bed.setStatus(BedStatus.IN_PREPARATION);
             entity.setAdmission_status(AdmissionStatus.DISCHARGE);
         }
     }

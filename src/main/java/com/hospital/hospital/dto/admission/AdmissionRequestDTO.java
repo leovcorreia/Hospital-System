@@ -16,12 +16,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class AdmissionRequestDTO {
 
-    private Bed bed;
-
-    private Patient patient;
-
-    private LocalDateTime admission_date;
-
-    private AdmissionStatus admission_status;
+    private Long bedId;
+    private Long patientId;
 
 }

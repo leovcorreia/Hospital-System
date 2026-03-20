@@ -57,6 +57,7 @@ public class BedController {
         return ResponseEntity.created(uri).body(response);
     }
 
+    /*
     @PutMapping("/{id}")
     public ResponseEntity<BedResponseDTO> update(
             @PathVariable Long id,
@@ -65,5 +66,6 @@ public class BedController {
         BedResponseDTO response = bedService.update(id, dto);
         return ResponseEntity.ok(response);
     }
+    */
 
 }

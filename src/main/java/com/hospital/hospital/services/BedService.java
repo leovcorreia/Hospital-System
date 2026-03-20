@@ -5,6 +5,7 @@ import com.hospital.hospital.dto.bed.BedDTO;
 import com.hospital.hospital.dto.bed.BedRequestDTO;
 import com.hospital.hospital.dto.bed.BedResponseDTO;
 import com.hospital.hospital.entities.Bed;
+import com.hospital.hospital.entities.BedStatus;
 import com.hospital.hospital.entities.Room;
 import com.hospital.hospital.repositories.BedRepository;
 import com.hospital.hospital.repositories.RoomRepository;
@@ -47,6 +48,7 @@ public class BedService {
         return new BedResponseDTO(entity);
     }
 
+    /*
     @Transactional
     public BedResponseDTO update(Long id, BedRequestDTO dto) {
         try {
@@ -60,12 +62,14 @@ public class BedService {
         }
     }
 
+     */
+
     private void copyDtoToEntity(BedRequestDTO dto, Bed entity) {
         entity.setBed_number(dto.getBed_number());
-        entity.setStatus(dto.getStatus());
+        entity.setStatus(BedStatus.UNOCCUPIED);
 
-        Room room = roomRepository.findById(dto.getRoom().getId())
-                        .orElseThrow(() -> new ResourceNotFoundException("Room not found (ID: " + dto.getRoom().getId()+ ")"));
+        Room room = roomRepository.findById(dto.getRoomId())
+                        .orElseThrow(() -> new ResourceNotFoundException("Room not found (ID: " + dto.getRoomId()+ ")"));
 
         entity.setRoom(room);
     }

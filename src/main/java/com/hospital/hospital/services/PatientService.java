@@ -64,8 +64,9 @@ public class PatientService {
     }
 
     private void copyDtoToEntity(PatientRequestDTO dto, Patient entity) {
-
-
+        entity.setName(dto.getName());
+        entity.setPhone(dto.getPhone());
+        entity.setCpf(dto.getCpf());
     }
 
 }

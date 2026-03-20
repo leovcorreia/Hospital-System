@@ -1,6 +1,7 @@
 package com.hospital.hospital.dto.hospital;
 
 import com.hospital.hospital.entities.Hospital;
+import jakarta.persistence.Column;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -12,8 +13,6 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class HospitalRequestDTO {
-
-    // COLOCAR VALIDAÇÕES DPS
 
     private String name;
     private String phone;

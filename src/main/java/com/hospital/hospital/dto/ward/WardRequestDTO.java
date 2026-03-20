@@ -14,21 +14,8 @@ import lombok.Setter;
 @AllArgsConstructor
 public class WardRequestDTO {
 
-    // COLOCAR VALIDAÇÕES DPS!
-
     private String specialty;
-
-    @PositiveOrZero(message = "Room quantity must be positive or zero")
     private Integer room_quantity;
-
-    private HospitalDTO hospital;
-
-    public WardRequestDTO(Ward entity) {
-        this.specialty = entity.getSpecialty();
-        this.room_quantity = entity.getRoom_quantity();
-
-        HospitalDTO hospitalDTO = new HospitalDTO(entity.getHospital());
-        this.hospital = hospitalDTO;
-    }
+    private Long hospitalId;
 
 }

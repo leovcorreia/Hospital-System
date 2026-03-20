@@ -5,7 +5,9 @@ import com.hospital.hospital.dto.room.RoomDTO;
 import com.hospital.hospital.dto.room.RoomRequestDTO;
 import com.hospital.hospital.dto.room.RoomResponseDTO;
 import com.hospital.hospital.entities.Room;
+import com.hospital.hospital.entities.Ward;
 import com.hospital.hospital.repositories.RoomRepository;
+import com.hospital.hospital.repositories.WardRepository;
 import com.hospital.hospital.services.exceptions.ResourceNotFoundException;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +21,9 @@ public class RoomService {
 
     @Autowired
     private RoomRepository roomRepository;
+
+    @Autowired
+    private WardRepository wardRepository;
 
     @Transactional(readOnly = true)
     public Page<RoomDTO> findAll(Pageable pageable) {
@@ -59,6 +64,11 @@ public class RoomService {
         entity.setRoom_code(dto.getRoom_code());
         entity.setStatus(dto.getStatus());
         entity.setBed_quantity(dto.getBed_quantity());
+
+        Ward ward = wardRepository.findById(dto.getWardId())
+                        .orElseThrow(() -> new ResourceNotFoundException("Ward not found (ID: " + dto.getWardId() + ")"));
+
+        entity.setWard(ward);
     }
 
 }

@@ -21,11 +21,6 @@ INSERT INTO patients (id, name, phone, cpf) VALUES (1, 'João Silva', '449111122
 INSERT INTO patients (id, name, phone, cpf) VALUES (2, 'Maria Oliveira', '44933334444', '98765432100');
 INSERT INTO patients (id, name, phone, cpf) VALUES (3, 'Carlos Souza', '44955556666', '45678912300');
 
-INSERT INTO admission_log (id, bed_id, patient_id, admission_date, admission_status)
-VALUES (1, 2, 1, '2026-03-18 10:00:00', 'ADMISSION');
-
-INSERT INTO admission_log (id, bed_id, patient_id, admission_date, admission_status)
-VALUES (2, 5, 2, '2026-03-18 11:30:00', 'ADMISSION');
-
-INSERT INTO admission_log (id, bed_id, patient_id, admission_date, admission_status)
-VALUES (3, 5, 2, '2026-03-19 09:00:00', 'DISCHARGE');
+INSERT INTO admission_log (id, bed_id, patient_id, admission_date, admission_status) VALUES (1, 2, 1, '2026-03-18 10:00:00', 'ADMISSION');
+INSERT INTO admission_log (id, bed_id, patient_id, admission_date, admission_status) VALUES (2, 5, 2, '2026-03-18 11:30:00', 'ADMISSION');
+INSERT INTO admission_log (id, bed_id, patient_id, admission_date, admission_status) VALUES (3, 5, 2, '2026-03-19 09:00:00', 'DISCHARGE');

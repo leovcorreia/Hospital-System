@@ -1,5 +1,7 @@
 package com.hospital.hospital.dto.admission;
 
+import com.hospital.hospital.dto.bed.BedDTO;
+import com.hospital.hospital.dto.patient.PatientDTO;
 import com.hospital.hospital.entities.AdmissionLog;
 import com.hospital.hospital.entities.AdmissionStatus;
 import com.hospital.hospital.entities.Bed;
@@ -19,9 +21,9 @@ public class AdmissionDTO {
 
     private Long id;
 
-    private Bed bed;
+    private BedDTO bed;
 
-    private Patient patient;
+    private PatientDTO patient;
 
     private LocalDateTime admission_date;
 
@@ -29,8 +31,8 @@ public class AdmissionDTO {
 
     public AdmissionDTO(AdmissionLog entity) {
         this.id = entity.getId();
-        this.bed = entity.getBed();
-        this.patient = entity.getPatient();
+        this.bed = new BedDTO(entity.getBed());
+        this.patient = new PatientDTO(entity.getPatient());
         this.admission_date = entity.getAdmission_date();
         this.admission_status = entity.getAdmission_status();
     }

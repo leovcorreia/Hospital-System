@@ -15,7 +15,6 @@ import lombok.Setter;
 public class BedRequestDTO {
 
     private Integer bed_number;
-    private BedStatus status;
-    private Room room;
+    private Long roomId;
 
 }

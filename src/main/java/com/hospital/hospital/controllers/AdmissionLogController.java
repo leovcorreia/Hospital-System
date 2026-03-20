@@ -42,7 +42,7 @@ public class AdmissionLogController {
         return ResponseEntity.ok(dto);
     }
 
-    @PostMapping("/hospitalization")
+    @PostMapping("/hospitalizations")
     public ResponseEntity<AdmissionResponseDTO> hospitalization(
             @Valid @RequestBody AdmissionRequestDTO dto) {
 
@@ -57,7 +57,7 @@ public class AdmissionLogController {
         return ResponseEntity.created(uri).body(response);
     }
 
-    @PostMapping("/discharge")
+    @PostMapping("/discharges")
     public ResponseEntity<AdmissionResponseDTO> discharge(
             @Valid @RequestBody AdmissionRequestDTO dto) {
 

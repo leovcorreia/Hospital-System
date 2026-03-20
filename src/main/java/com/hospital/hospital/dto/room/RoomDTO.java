@@ -24,5 +24,6 @@ public class RoomDTO {
         this.room_code = entity.getRoom_code();
         this.status = entity.getStatus();
         this.bed_quantity = entity.getBed_quantity();
+        this.ward = new WardDTO(entity.getWard());
     }
 }

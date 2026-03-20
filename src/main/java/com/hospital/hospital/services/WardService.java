@@ -64,8 +64,8 @@ public class WardService {
         entity.setSpecialty(dto.getSpecialty());
         entity.setRoom_quantity(dto.getRoom_quantity());
 
-        Hospital hospital = hospitalRepository.findById(dto.getHospital().getId())
-                        .orElseThrow(() -> new ResourceNotFoundException("Hospital not found (ID: " + dto.getHospital().getId() + ")"));
+        Hospital hospital = hospitalRepository.findById(dto.getHospitalId())
+                        .orElseThrow(() -> new ResourceNotFoundException("Hospital not found (ID: " + dto.getHospitalId() + ")"));
 
         entity.setHospital(hospital);
 
