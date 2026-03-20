@@ -4,7 +4,7 @@ public interface PatientRoomProjection {
 
     Long getRoomId();
     String getRoomCode();
-    String getSpeciality();
+    String getSpecialty();
     String getHospitalName();
 
 }

@@ -102,7 +102,7 @@ public class AdmissionLogService {
             entity.setAdmission_status(AdmissionStatus.ADMISSION);
         }
 
-        // DISCHARGE (after it would be better search for the last active admission in the bed, and not trust the patientId for discharges)
+        // DISCHARGE (after it would be better to search for the last active admission in the bed, and not trust the patientId for discharges)
         else if (code == 2) {
 
             if (bed.getStatus() != BedStatus.OCCUPIED) {

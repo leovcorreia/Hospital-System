@@ -23,7 +23,7 @@ public class PatientRoomDTO {
     public PatientRoomDTO(PatientRoomProjection patientRoomProjection) {
         this.roomId = patientRoomProjection.getRoomId();
         this.roomCode = patientRoomProjection.getRoomCode();
-        this.specialty = patientRoomProjection.getSpeciality();
+        this.specialty = patientRoomProjection.getSpecialty();
         this.hospitalName = patientRoomProjection.getHospitalName();
     }
 }
