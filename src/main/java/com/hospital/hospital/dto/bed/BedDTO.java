@@ -3,6 +3,7 @@ package com.hospital.hospital.dto.bed;
 import com.hospital.hospital.dto.room.RoomDTO;
 import com.hospital.hospital.entities.Bed;
 import com.hospital.hospital.entities.BedStatus;
+import com.hospital.hospital.projections.BedsProjection;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
