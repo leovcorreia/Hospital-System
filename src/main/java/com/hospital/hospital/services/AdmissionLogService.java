@@ -94,6 +94,11 @@ public class AdmissionLogService {
         // ADMISSION
         if (code == 1) {
 
+            // don´t allow hospitalization if patient is already admitted
+            if (admissionLogRepository.isPatientCurrentlyAdmitted(patient.getId())) {
+                throw new IllegalArgumentException("Patient is already admitted.");
+            }
+
             if (bed.getStatus() != BedStatus.UNOCCUPIED) {
                 throw new IllegalArgumentException("Bed is not available for admission");
             }
