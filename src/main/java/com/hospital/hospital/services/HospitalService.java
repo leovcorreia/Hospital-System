@@ -58,7 +58,13 @@ public class HospitalService {
     private void copyDtoToEntity(HospitalRequestDTO dto, Hospital entity) {
         entity.setName(dto.getName());
         entity.setPhone(dto.getPhone());
-        entity.setCnpj(dto.getCnpj());
+
+        if (hospitalRepository.existsByCnpj(dto.getCnpj())) {
+            throw new IllegalArgumentException("CNPJ already registered");
+        } else {
+            entity.setCnpj(dto.getCnpj());
+        }
+
         entity.setWard_quantity(dto.getWard_quantity());
     }
 

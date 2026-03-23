@@ -76,7 +76,7 @@ public class RoomService {
     }
 
     // could be used later
-    private void updateRoomStatus(Room room) {
+    void updateRoomStatus(Room room) {
 
         long freeBeds = bedRepository.countNotOccupiedBeds(room.getId());
 

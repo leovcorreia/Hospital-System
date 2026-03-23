@@ -66,7 +66,13 @@ public class PatientService {
     private void copyDtoToEntity(PatientRequestDTO dto, Patient entity) {
         entity.setName(dto.getName());
         entity.setPhone(dto.getPhone());
-        entity.setCpf(dto.getCpf());
+
+        if (patientRepository.existsByCpf(dto.getCpf())) {
+            throw new IllegalArgumentException("CPF already registered");
+        } else {
+            entity.setCpf(dto.getCpf());
+        }
+
     }
 
 }

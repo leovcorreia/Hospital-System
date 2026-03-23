@@ -46,4 +46,6 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
             "WHERE p.id = :patientId ")
     Page<PatientHistoryProjection> patientHistory(Long patientId, Pageable pageable);
 
+    boolean existsByCpf(String cpf);
+
 }

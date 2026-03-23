@@ -28,4 +28,6 @@ public interface HospitalRepository extends JpaRepository<Hospital, Long> {
                     "ORDER BY w.specialty, p.name ASC ")
     List<HospitalizedPatientsProjection> hospitalizedPatients(Long hospitalId);
 
+    boolean existsByCnpj(String cnpj);
+
 }

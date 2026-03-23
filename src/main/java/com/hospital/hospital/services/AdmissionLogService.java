@@ -32,6 +32,9 @@ public class AdmissionLogService {
     @Autowired
     private BedRepository bedRepository;
 
+    @Autowired
+    private RoomService roomService;
+
     @Transactional(readOnly = true)
     public Page<AdmissionDTO> findAll(Pageable pageable) {
         Page<AdmissionLog> result = admissionLogRepository.findAll(pageable);
@@ -96,7 +99,7 @@ public class AdmissionLogService {
 
             // don´t allow hospitalization if patient is already admitted
             if (admissionLogRepository.isPatientCurrentlyAdmitted(patient.getId())) {
-                throw new IllegalArgumentException("Patient is already admitted.");
+                throw new IllegalArgumentException("Patient is already admitted");
             }
 
             if (bed.getStatus() != BedStatus.UNOCCUPIED) {
@@ -104,6 +107,8 @@ public class AdmissionLogService {
             }
 
             bed.setStatus(BedStatus.OCCUPIED);
+            roomService.updateRoomStatus(bed.getRoom());
+
             entity.setAdmission_status(AdmissionStatus.ADMISSION);
         }
 
@@ -115,6 +120,8 @@ public class AdmissionLogService {
             }
 
             bed.setStatus(BedStatus.IN_PREPARATION);
+            roomService.updateRoomStatus(bed.getRoom());
+
             entity.setAdmission_status(AdmissionStatus.DISCHARGE);
         }
     }

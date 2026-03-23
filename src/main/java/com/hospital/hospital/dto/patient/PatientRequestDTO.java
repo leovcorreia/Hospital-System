@@ -1,6 +1,7 @@
 package com.hospital.hospital.dto.patient;
 
 import com.hospital.hospital.entities.Patient;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,6 +15,8 @@ public class PatientRequestDTO {
 
     private String name;
     private String phone;
+
+    @Size(min = 11, max = 11, message = "CPF must have 11 digits")
     private String cpf;
 
     public PatientRequestDTO(Patient entity) {

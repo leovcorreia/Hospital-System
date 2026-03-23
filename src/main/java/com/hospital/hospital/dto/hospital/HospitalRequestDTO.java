@@ -17,7 +17,7 @@ public class HospitalRequestDTO {
     private String name;
     private String phone;
 
-    @Size(min = 13, max = 15, message = "CNPJ must have 14 digits")
+    @Size(min = 14, max = 14, message = "CNPJ must have 14 digits")
     private String cnpj;
 
     private Integer ward_quantity;

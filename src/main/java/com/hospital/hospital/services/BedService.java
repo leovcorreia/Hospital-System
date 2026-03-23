@@ -26,6 +26,9 @@ public class BedService {
     @Autowired
     private RoomRepository roomRepository;
 
+    @Autowired
+    private RoomService roomService;
+
     @Transactional(readOnly = true)
     public Page<BedDTO> findAll(Pageable pageable) {
         Page<Bed> result = bedRepository.findAll(pageable);
@@ -63,13 +66,15 @@ public class BedService {
     }
 
     private void copyDtoToEntity(BedRequestDTO dto, Bed entity) {
+
+        Room room = roomRepository.findById(dto.getRoomId())
+                .orElseThrow(() -> new ResourceNotFoundException("Room not found (ID: " + dto.getRoomId()+ ")"));
+
         entity.setBed_number(dto.getBed_number());
         entity.setStatus(BedStatus.UNOCCUPIED);
 
-        Room room = roomRepository.findById(dto.getRoomId())
-                        .orElseThrow(() -> new ResourceNotFoundException("Room not found (ID: " + dto.getRoomId()+ ")"));
-
         entity.setRoom(room);
+        roomService.updateRoomStatus(room);
     }
 
 }
