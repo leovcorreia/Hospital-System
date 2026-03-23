@@ -9,5 +9,6 @@ public interface BedsProjection {
     BedStatus getStatus();
     Long getRoomId();
     String getHospitalName();
+    String getSpecialty();
 
 }

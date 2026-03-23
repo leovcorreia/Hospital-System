@@ -19,7 +19,7 @@ public class HospitalizedPatientsDTO {
     private String patientName;
     private String specialty;
     private LocalDateTime admissionDate;
-    private Integer daysInHospital;
+    private Long daysInHospital;
 
     public HospitalizedPatientsDTO(HospitalizedPatientsProjection hospitalizedPatientsProjection) {
         this.patientName = hospitalizedPatientsProjection.getPatientName();

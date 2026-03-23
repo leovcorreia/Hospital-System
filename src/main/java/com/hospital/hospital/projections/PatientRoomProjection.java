@@ -6,5 +6,6 @@ public interface PatientRoomProjection {
     String getRoomCode();
     String getSpecialty();
     String getHospitalName();
+    Integer getBedNumber();
 
 }

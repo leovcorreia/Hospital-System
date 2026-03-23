@@ -15,10 +15,12 @@ import lombok.Setter;
 public class RoomsWithBedAvailableDTO {
 
     private String roomCode;
+    private Long roomId;
     private Integer bedsAvailable;
 
     public RoomsWithBedAvailableDTO(RoomsWithBedAvailableProjection roomsWithBedAvailableProjection) {
         this.roomCode = roomsWithBedAvailableProjection.getRoomCode();
+        this.roomId = roomsWithBedAvailableProjection.getRoomId();
         this.bedsAvailable = roomsWithBedAvailableProjection.getBedsAvailable();
     }
 

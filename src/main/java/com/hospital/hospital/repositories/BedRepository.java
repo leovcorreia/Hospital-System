@@ -15,7 +15,7 @@ import java.util.Optional;
 @Repository
 public interface BedRepository extends JpaRepository<Bed, Long> {
 
-    @Query(nativeQuery = true, value = "SELECT b.id AS id, b.bed_number AS bedNumber, b.status AS status, r.id AS roomId, h.name AS hospitalName " +
+    @Query(nativeQuery = true, value = "SELECT b.id AS id, b.bed_number AS bedNumber, b.status AS status, r.id AS roomId, h.name AS hospitalName, w.specialty AS specialty " +
             "FROM beds b " +
             "INNER JOIN rooms r ON b.room_id = r.id " +
             "INNER JOIN wards w ON r.ward_id = w.id " +
@@ -33,5 +33,8 @@ public interface BedRepository extends JpaRepository<Bed, Long> {
             "INNER JOIN patients p ON a.patient_id = p.id " +
             "WHERE b.id = :bedId ")
     List<BedHistoryProjection> bedHistory(Long bedId);
+
+    @Query("SELECT COUNT(b) FROM Bed b WHERE b.room.id = :roomId AND b.status <> 'OCCUPIED'")
+    long countNotOccupiedBeds(Long roomId);
 
 }

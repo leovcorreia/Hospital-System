@@ -6,6 +6,7 @@ import com.hospital.hospital.dto.hospital.HospitalizedPatientsDTO;
 import com.hospital.hospital.dto.patient.PatientHistoryDTO;
 import com.hospital.hospital.dto.patient.PatientIdDTO;
 import com.hospital.hospital.dto.patient.PatientRoomDTO;
+import com.hospital.hospital.dto.room.RoomQuantityBySpecialtyDTO;
 import com.hospital.hospital.dto.room.RoomsWithBedAvailableDTO;
 import com.hospital.hospital.services.ReportsService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,16 +58,14 @@ public class ReportsController {
         return ResponseEntity.ok(dto);
     }
 
-    /*
     @GetMapping(value = "/room-quantity-by-specialty")
-    public ResponseEntity<Page<BedReportDTO>> roomQuantityBySpecialty(
-            @RequestParam(required = true) String specialty,
-            Pageable pageable) {
+    public ResponseEntity<RoomQuantityBySpecialtyDTO> roomQuantityBySpecialty(
+            @RequestParam(required = true) String specialty) {
 
-        Page<BedReportDTO> dto;
+        RoomQuantityBySpecialtyDTO dto;
 
         if (specialty != null && !specialty.isBlank()) {
-            dto = reportsService.bedsAvailableBySpecialty(specialty, pageable);
+            dto = reportsService.roomQuantityBySpecialty(specialty);
         } else {
             dto = null;
         }
@@ -74,11 +73,9 @@ public class ReportsController {
         return ResponseEntity.ok(dto);
     }
 
-
-
-    @GetMapping(value = "/patient-id")
+    @GetMapping(value = "/patient-id/{patientId}")
     public ResponseEntity<PatientIdDTO> patientId(
-            @RequestParam(required = true) Long patientId) {
+            @PathVariable Long patientId) {
 
         PatientIdDTO dto;
 
@@ -91,11 +88,9 @@ public class ReportsController {
         return ResponseEntity.ok(dto);
     }
 
-     */
-
-    @GetMapping(value = "/patient-history")
+    @GetMapping(value = "/patient-history/{patientId}")
     public ResponseEntity<Page<PatientHistoryDTO>> patientHistory(
-            @RequestParam(required = true) Long patientId,
+            @PathVariable Long patientId,
             Pageable pageable) {
 
         Page<PatientHistoryDTO> dto;

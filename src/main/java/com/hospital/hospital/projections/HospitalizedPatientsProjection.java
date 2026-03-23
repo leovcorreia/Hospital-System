@@ -8,6 +8,6 @@ public interface HospitalizedPatientsProjection {
     String getPatientName();
     String getSpecialty();
     LocalDateTime getAdmissionDate();
-    Integer getDaysInHospital();
+    Long getDaysInHospital();
 
 }

@@ -18,12 +18,13 @@ public class PatientRoomDTO {
     private String roomCode;
     private String specialty;
     private String hospitalName;
-
+    private Integer bedNumber;
 
     public PatientRoomDTO(PatientRoomProjection patientRoomProjection) {
         this.roomId = patientRoomProjection.getRoomId();
         this.roomCode = patientRoomProjection.getRoomCode();
         this.specialty = patientRoomProjection.getSpecialty();
         this.hospitalName = patientRoomProjection.getHospitalName();
+        this.bedNumber = patientRoomProjection.getBedNumber();
     }
 }

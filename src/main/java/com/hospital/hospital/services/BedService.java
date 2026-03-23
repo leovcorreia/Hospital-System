@@ -48,7 +48,7 @@ public class BedService {
         return new BedResponseDTO(entity);
     }
 
-    /*
+
     @Transactional
     public BedResponseDTO update(Long id, BedRequestDTO dto) {
         try {
@@ -61,8 +61,6 @@ public class BedService {
             throw new ResourceNotFoundException("Leito não encontrado");
         }
     }
-
-     */
 
     private void copyDtoToEntity(BedRequestDTO dto, Bed entity) {
         entity.setBed_number(dto.getBed_number());

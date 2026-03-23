@@ -6,6 +6,7 @@ import com.hospital.hospital.dto.room.RoomRequestDTO;
 import com.hospital.hospital.dto.room.RoomResponseDTO;
 import com.hospital.hospital.entities.Room;
 import com.hospital.hospital.entities.Ward;
+import com.hospital.hospital.repositories.BedRepository;
 import com.hospital.hospital.repositories.RoomRepository;
 import com.hospital.hospital.repositories.WardRepository;
 import com.hospital.hospital.services.exceptions.ResourceNotFoundException;
@@ -24,6 +25,9 @@ public class RoomService {
 
     @Autowired
     private WardRepository wardRepository;
+
+    @Autowired
+    private BedRepository bedRepository;
 
     @Transactional(readOnly = true)
     public Page<RoomDTO> findAll(Pageable pageable) {
@@ -69,6 +73,18 @@ public class RoomService {
                         .orElseThrow(() -> new ResourceNotFoundException("Ward not found (ID: " + dto.getWardId() + ")"));
 
         entity.setWard(ward);
+    }
+
+    // could be used later
+    private void updateRoomStatus(Room room) {
+
+        long freeBeds = bedRepository.countNotOccupiedBeds(room.getId());
+
+        if (freeBeds == 0) {
+            room.setStatus("UNAVAILABLE");
+        } else {
+            room.setStatus("AVAILABLE");
+        }
     }
 
 }

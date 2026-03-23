@@ -5,6 +5,7 @@ import com.hospital.hospital.dto.hospital.HospitalizedPatientsDTO;
 import com.hospital.hospital.dto.patient.PatientHistoryDTO;
 import com.hospital.hospital.dto.patient.PatientIdDTO;
 import com.hospital.hospital.dto.patient.PatientRoomDTO;
+import com.hospital.hospital.dto.room.RoomQuantityBySpecialtyDTO;
 import com.hospital.hospital.dto.room.RoomsWithBedAvailableDTO;
 import com.hospital.hospital.projections.*;
 import com.hospital.hospital.repositories.BedRepository;
@@ -51,26 +52,21 @@ public class ReportsService {
         return dto;
     }
 
-    /*
     @Transactional
-    public Page<BedReportDTO> roomQuantityBySpecialty(String specialty, Pageable pageable) {
-        Page<BedsProjection> result = roomRepository.roomQuantityBySpecialty(specialty, pageable);
-        Page<BedReportDTO> dto = result.map(BedReportDTO::new);
+    public RoomQuantityBySpecialtyDTO roomQuantityBySpecialty(String specialty){
+        RoomQuantityBySpecialtyProjection result = roomRepository.roomQuantityBySpecialty(specialty);
+        RoomQuantityBySpecialtyDTO dto = new RoomQuantityBySpecialtyDTO(result);
 
         return dto;
     }
-
-
 
     @Transactional
     public PatientIdDTO patientId(Long patientId) {
-        Optional<PatientIdProjection> result = patientRepository.patientId(patientId);
-        PatientIdDTO dto = new PatientIdDTO(result.get());
+        PatientIdProjection result = patientRepository.patientId(patientId);
+        PatientIdDTO dto = new PatientIdDTO(result);
 
         return dto;
     }
-
-     */
 
     @Transactional
     public Page<PatientHistoryDTO> patientHistory(Long patientId, Pageable pageable) {

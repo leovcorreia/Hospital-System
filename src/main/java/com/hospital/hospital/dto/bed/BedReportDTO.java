@@ -18,6 +18,7 @@ public class BedReportDTO {
     private BedStatus status;
     private Long roomId;
     private String hospitalName;
+    private String specialty;
 
     public BedReportDTO(BedsProjection bedsProjection) {
         this.id = bedsProjection.getId();
@@ -25,5 +26,6 @@ public class BedReportDTO {
         this.status = bedsProjection.getStatus();
         this.roomId = bedsProjection.getRoomId();
         this.hospitalName = bedsProjection.getHospitalName();
+        this.specialty = bedsProjection.getSpecialty();
     }
 }
